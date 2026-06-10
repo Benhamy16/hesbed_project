@@ -127,23 +127,46 @@ function MockSite({ card }: { card: SiteCard }) {
   );
 }
 
+const N = CARDS.length;
+// Tres copias de las tarjetas: se navega siempre por la copia central y,
+// al cruzar un borde, se salta una copia entera sin animación. Así siempre
+// hay tarjetas visibles a ambos lados y nunca aparecen huecos negros.
+const LOOP_CARDS = [...CARDS, ...CARDS, ...CARDS];
+
 export default function Hero() {
-  const [current, setCurrent] = useState(1);
-  const [paused, setPaused] = useState(false);
+  const [current, setCurrent] = useState(N);
+  const [isJumping, setIsJumping] = useState(false);
   const cardW = useCardWidth();
   const cardH = Math.round(cardW * 0.62);
+  const realIndex = ((current % N) + N) % N;
 
   useEffect(() => {
-    if (paused) return;
-    const id = setInterval(() => setCurrent((c) => (c + 1) % CARDS.length), 5000);
+    const id = setInterval(() => setCurrent((c) => c + 1), 5000);
     return () => clearInterval(id);
-  }, [paused]);
+  }, []);
 
-  const prev = () => setCurrent((c) => (c - 1 + CARDS.length) % CARDS.length);
-  const next = () => setCurrent((c) => (c + 1) % CARDS.length);
+  // Al terminar la animación cerca de un borde, recoloca en la copia central
+  useEffect(() => {
+    if (current >= 2 * N || current < N) {
+      const t = window.setTimeout(() => {
+        setIsJumping(true);
+        setCurrent(current >= 2 * N ? current - N : current + N);
+      }, 900);
+      return () => window.clearTimeout(t);
+    }
+  }, [current]);
+
+  useEffect(() => {
+    if (!isJumping) return;
+    const id = requestAnimationFrame(() => setIsJumping(false));
+    return () => cancelAnimationFrame(id);
+  }, [isJumping]);
+
+  const prev = () => setCurrent((c) => c - 1);
+  const next = () => setCurrent((c) => c + 1);
 
   return (
-    <section className="relative min-h-screen overflow-hidden bg-black pt-16 text-white">
+    <section className="relative min-h-screen overflow-hidden bg-black pt-20 text-white">
       {/* Video de fondo difuminado */}
       <video
         autoPlay
@@ -157,41 +180,39 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/80" />
 
       <div className="relative z-10 flex flex-col items-center px-4 pb-16 pt-10 sm:pt-14">
-        <h1 className="max-w-3xl text-center text-4xl font-light leading-tight tracking-tight sm:text-6xl">
-          Un sitio web
+        <h1 className="max-w-4xl text-center text-4xl font-light leading-tight tracking-tight sm:text-6xl">
+          Transformamos ideas
           <br />
-          lo hace realidad
+          que generan resultados
         </h1>
         <a
           href="#plantillas"
-          className="mt-8 bg-white px-8 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-black transition hover:bg-white/85"
+          className="mt-9 bg-white px-9 py-4 text-[13px] font-semibold uppercase tracking-[0.12em] text-black transition hover:bg-white/85"
         >
-          Empezar
+          Comenzar
         </a>
-        <p className="mt-5 text-sm text-white/70">
-          Empieza gratis. No se requiere tarjeta de crédito.
-        </p>
 
         {/* Carrusel de mockups con desplazamiento suave */}
-        <div
-          className="relative mt-10 w-full"
-          style={{ height: cardH }}
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-        >
+        <div className="relative mt-10 w-full" style={{ height: cardH }}>
           <div
-            className="absolute top-0 flex transition-transform duration-[900ms] [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]"
+            className={`absolute top-0 flex ${
+              isJumping ? "transition-none" : "transition-transform duration-[900ms] [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]"
+            }`}
             style={{
               gap: GAP,
               left: `calc(50% - ${cardW / 2}px)`,
               transform: `translateX(${-current * (cardW + GAP)}px)`,
             }}
           >
-            {CARDS.map((card, i) => (
+            {LOOP_CARDS.map((card, i) => (
               <div
-                key={card.brand}
+                key={`${card.brand}-${i}`}
                 onClick={() => setCurrent(i)}
-                className={`flex-none cursor-pointer transition-all duration-[900ms] [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] ${
+                className={`flex-none cursor-pointer ${
+                  isJumping
+                    ? "transition-none"
+                    : "transition-all duration-[900ms] [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]"
+                } ${
                   i === current ? "scale-100 opacity-100" : "scale-[0.92] opacity-50"
                 }`}
                 style={{ width: cardW, height: cardH }}
@@ -227,10 +248,10 @@ export default function Hero() {
           {CARDS.map((c, i) => (
             <button
               key={c.brand}
-              onClick={() => setCurrent(i)}
+              onClick={() => setCurrent(N + i)}
               aria-label={c.brand}
               className={`h-1.5 rounded-full transition-all ${
-                i === current ? "w-6 bg-white" : "w-1.5 bg-white/40"
+                i === realIndex ? "w-6 bg-white" : "w-1.5 bg-white/40"
               }`}
             />
           ))}
