@@ -1,100 +1,244 @@
 import { useEffect, useState } from "react";
 
-const SLIDES = [
+type SiteCard = {
+  brand: string;
+  navLeft: string[];
+  navRight: string;
+  images: string[];
+  overlay?: string;
+  overlayClass?: string;
+  monogram?: string;
+  headerClass: string;
+};
+
+// Mockups de sitios web reales que rotan en el carrusel, como en la página original
+const CARDS: SiteCard[] = [
   {
-    label: "Plantas",
-    img: "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1600&q=80",
+    brand: "STAY BLADES",
+    navLeft: ["Sear", "Services", "Gallery"],
+    navRight: "Book now",
+    images: [
+      "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=80",
+    ],
+    overlay: "Stay Blades",
+    overlayClass: "font-serif italic text-5xl sm:text-6xl",
+    headerClass: "bg-[#16140f] text-[#e8e3d8]",
   },
   {
-    label: "Básquet",
-    img: "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1600&q=80",
+    brand: "TERRA HUES",
+    navLeft: ["Shop", "Limited Edition"],
+    navRight: "Cart (0)",
+    images: [
+      "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=800&q=80",
+    ],
+    monogram: "th",
+    headerClass: "bg-white text-black",
   },
   {
-    label: "Piano",
-    img: "https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=1600&q=80",
+    brand: "YOUNG HOOP",
+    navLeft: ["About", "Programs", "Coaches"],
+    navRight: "Join",
+    images: [
+      "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1200&q=80",
+    ],
+    overlay: "Basketball All Summer",
+    overlayClass: "font-extrabold text-4xl sm:text-5xl tracking-tight text-[#e9d8a6]",
+    headerClass: "bg-[#3a1f1f] text-[#e9d8a6]",
   },
   {
-    label: "Peluquería",
-    img: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=80",
+    brand: "CASA VERDE",
+    navLeft: ["Tienda", "Cuidados", "Blog"],
+    navRight: "Carrito (0)",
+    images: [
+      "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1200&q=80",
+    ],
+    overlay: "Casa Verde",
+    overlayClass: "font-light text-5xl sm:text-6xl tracking-wide",
+    headerClass: "bg-[#1d2b1f] text-[#e4ecdf]",
   },
   {
-    label: "Cerámica",
-    img: "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=1600&q=80",
+    brand: "NOTA & CO",
+    navLeft: ["Clases", "Conciertos", "Sobre mí"],
+    navRight: "Reservar",
+    images: [
+      "https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=1200&q=80",
+    ],
+    overlay: "Nota & Co",
+    overlayClass: "font-serif text-5xl sm:text-6xl",
+    headerClass: "bg-black text-white",
   },
 ];
 
-export default function Hero() {
-  const [current, setCurrent] = useState(0);
+const GAP = 40;
 
+function useCardWidth() {
+  const calc = () => Math.min(680, Math.round(window.innerWidth * 0.82));
+  const [w, setW] = useState(calc);
   useEffect(() => {
-    const id = setInterval(() => setCurrent((c) => (c + 1) % SLIDES.length), 5000);
-    return () => clearInterval(id);
+    const onResize = () => setW(calc());
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
   }, []);
+  return w;
+}
 
-  const prev = () => setCurrent((c) => (c - 1 + SLIDES.length) % SLIDES.length);
-  const next = () => setCurrent((c) => (c + 1) % SLIDES.length);
-
+function MockSite({ card }: { card: SiteCard }) {
   return (
-    <section className="relative h-screen min-h-[600px] w-full overflow-hidden">
-      {SLIDES.map((s, i) => (
-        <img
-          key={s.label}
-          src={s.img}
-          alt={s.label}
-          className={`hero-slide absolute inset-0 h-full w-full object-cover ${
-            i === current ? "opacity-100" : "opacity-0"
-          }`}
-        />
-      ))}
-      <div className="absolute inset-0 bg-black/30" />
-
-      <div className="relative z-10 flex h-full flex-col items-center justify-center px-4 text-center text-white">
-        <h1 className="max-w-4xl text-5xl font-extrabold leading-tight tracking-tight sm:text-7xl">
-          Un sitio web lo hace realidad
-        </h1>
-        <p className="mt-6 text-lg font-medium sm:text-xl">
-          Empieza gratis. No se requiere tarjeta de crédito.
-        </p>
-        <a
-          href="#plantillas"
-          className="mt-8 rounded-md bg-white px-8 py-4 text-base font-semibold text-black transition hover:bg-white/90"
-        >
-          Comenzar
-        </a>
+    <div className="flex h-full flex-col overflow-hidden rounded-lg bg-white shadow-2xl">
+      {/* Mini barra de navegación del sitio ficticio */}
+      <div
+        className={`flex items-center justify-between px-5 py-3 text-[9px] uppercase tracking-[0.18em] sm:text-[10px] ${card.headerClass}`}
+      >
+        <div className="flex gap-3">
+          {card.navLeft.map((l) => (
+            <span key={l}>{l}</span>
+          ))}
+        </div>
+        <span className="font-semibold tracking-[0.35em]">{card.brand}</span>
+        <span>{card.navRight}</span>
       </div>
 
-      {/* Controles del carrusel */}
-      <div className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 items-center gap-4">
-        <button
-          onClick={prev}
-          aria-label="Anterior"
-          className="rounded-full bg-white/20 p-2 text-white backdrop-blur transition hover:bg-white/40"
+      {/* Cuerpo del sitio ficticio */}
+      <div className="relative flex flex-1">
+        {card.images.map((img) => (
+          <img
+            key={img}
+            src={img}
+            alt={card.brand}
+            className="h-full min-w-0 flex-1 object-cover"
+            draggable={false}
+          />
+        ))}
+        {card.monogram && (
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="flex h-24 w-24 items-center justify-center rounded-full border border-white text-4xl lowercase text-white sm:h-28 sm:w-28">
+              {card.monogram}
+            </div>
+          </div>
+        )}
+        {card.overlay && (
+          <div className="absolute inset-0 flex items-center justify-center bg-black/20 px-6 text-center text-white">
+            <span className={card.overlayClass}>{card.overlay}</span>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default function Hero() {
+  const [current, setCurrent] = useState(1);
+  const [paused, setPaused] = useState(false);
+  const cardW = useCardWidth();
+  const cardH = Math.round(cardW * 0.62);
+
+  useEffect(() => {
+    if (paused) return;
+    const id = setInterval(() => setCurrent((c) => (c + 1) % CARDS.length), 5000);
+    return () => clearInterval(id);
+  }, [paused]);
+
+  const prev = () => setCurrent((c) => (c - 1 + CARDS.length) % CARDS.length);
+  const next = () => setCurrent((c) => (c + 1) % CARDS.length);
+
+  return (
+    <section className="relative min-h-screen overflow-hidden bg-black pt-16 text-white">
+      {/* Video de fondo difuminado */}
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        poster="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=1600&q=60"
+        className="absolute inset-0 h-full w-full scale-110 object-cover blur-xl brightness-[0.35]"
+        src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/80" />
+
+      <div className="relative z-10 flex flex-col items-center px-4 pb-16 pt-10 sm:pt-14">
+        <h1 className="max-w-3xl text-center text-4xl font-light leading-tight tracking-tight sm:text-6xl">
+          Un sitio web
+          <br />
+          lo hace realidad
+        </h1>
+        <a
+          href="#plantillas"
+          className="mt-8 bg-white px-8 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-black transition hover:bg-white/85"
         >
-          <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M15 18l-6-6 6-6" />
-          </svg>
-        </button>
-        <div className="flex gap-2">
-          {SLIDES.map((s, i) => (
+          Empezar
+        </a>
+        <p className="mt-5 text-sm text-white/70">
+          Empieza gratis. No se requiere tarjeta de crédito.
+        </p>
+
+        {/* Carrusel de mockups con desplazamiento suave */}
+        <div
+          className="relative mt-10 w-full"
+          style={{ height: cardH }}
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+        >
+          <div
+            className="absolute top-0 flex transition-transform duration-[900ms] [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]"
+            style={{
+              gap: GAP,
+              left: `calc(50% - ${cardW / 2}px)`,
+              transform: `translateX(${-current * (cardW + GAP)}px)`,
+            }}
+          >
+            {CARDS.map((card, i) => (
+              <div
+                key={card.brand}
+                onClick={() => setCurrent(i)}
+                className={`flex-none cursor-pointer transition-all duration-[900ms] [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] ${
+                  i === current ? "scale-100 opacity-100" : "scale-[0.92] opacity-50"
+                }`}
+                style={{ width: cardW, height: cardH }}
+              >
+                <MockSite card={card} />
+              </div>
+            ))}
+          </div>
+
+          {/* Flechas */}
+          <button
+            onClick={prev}
+            aria-label="Anterior"
+            className="absolute left-4 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white/15 p-3 text-white backdrop-blur transition hover:bg-white/35 sm:left-8"
+          >
+            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <button
+            onClick={next}
+            aria-label="Siguiente"
+            className="absolute right-4 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white/15 p-3 text-white backdrop-blur transition hover:bg-white/35 sm:right-8"
+          >
+            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M9 6l6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+
+        {/* Indicadores */}
+        <div className="mt-8 flex gap-2">
+          {CARDS.map((c, i) => (
             <button
-              key={s.label}
+              key={c.brand}
               onClick={() => setCurrent(i)}
-              aria-label={s.label}
-              className={`h-2 w-2 rounded-full transition ${
-                i === current ? "bg-white" : "bg-white/40"
+              aria-label={c.brand}
+              className={`h-1.5 rounded-full transition-all ${
+                i === current ? "w-6 bg-white" : "w-1.5 bg-white/40"
               }`}
             />
           ))}
         </div>
-        <button
-          onClick={next}
-          aria-label="Siguiente"
-          className="rounded-full bg-white/20 p-2 text-white backdrop-blur transition hover:bg-white/40"
-        >
-          <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M9 6l6 6-6 6" />
-          </svg>
-        </button>
+
+        <p className="mt-12 text-sm text-white/70">
+          Únete a millones de emprendedores que gestionan sus negocios en Squarespace.
+        </p>
       </div>
     </section>
   );
