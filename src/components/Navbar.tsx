@@ -164,14 +164,19 @@ export default function Navbar() {
         solid ? "bg-black" : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex h-20 max-w-[1700px] items-center justify-between px-4 sm:px-6 lg:px-10">
-        <a href="#" className="flex items-center gap-2.5 text-lg font-semibold tracking-[0.08em]">
-          {/* Marca abstracta inspirada en el logo */}
-          <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M4 14l8-8a4 4 0 016 6l-2 2M20 10l-8 8a4 4 0 01-6-6l2-2" />
-          </svg>
-          Hesed
-        </a>
+      <nav className="mx-auto flex h-24 max-w-[1700px] items-center justify-between px-4 sm:px-6 lg:px-10">
+       <a
+  href="#"
+  className="flex items-center gap-3 font-['Inter'] text-lg font-semibold"
+>
+  <img
+    src="/Imagenes/Logo.png"
+    alt="Hesed"
+    className="h-12 w-auto"
+  />
+
+  <span>Hesed Corp</span>
+</a>
 
         {/* Menú escritorio */}
         <div className="hidden items-center gap-2 lg:flex">
@@ -180,7 +185,7 @@ export default function Navbar() {
               key={m.label}
               onClick={() => setOpen(open === m.label ? null : m.label)}
               onMouseEnter={() => setOpen(m.label)}
-              className={`flex items-center rounded-md px-4 py-2 text-[13px] font-semibold uppercase tracking-[0.12em] transition hover:opacity-100 ${
+              className={`flex items-center rounded-md px-4 py-2 text-[15px] font-['Inter'] font-medium  transition hover:opacity-100 ${
                 open && open !== m.label ? "opacity-60" : "opacity-100"
               }`}
             >

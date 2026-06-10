@@ -25,14 +25,13 @@ const CARDS: SiteCard[] = [
     headerClass: "bg-[#16140f] text-[#e8e3d8]",
   },
   {
-    brand: "TERRA HUES",
-    navLeft: ["Shop", "Limited Edition"],
-    navRight: "Cart (0)",
+    brand: "",
+    navLeft: [""],
+    navRight: "",
     images: [
-      "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=800&q=80",
+      "/Imagenes/Cafe_Web.png"
     ],
-    monogram: "th",
+    monogram: "",
     headerClass: "bg-white text-black",
   },
   {
@@ -182,21 +181,21 @@ export default function Hero() {
       ))}
       <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/10 to-black/60" />
 
-      <div className="relative z-10 flex flex-col items-center px-4 pb-16 pt-24 sm:pt-32">
-        <h1 className="max-w-4xl text-center text-4xl font-light leading-tight tracking-tight sm:text-6xl">
-          Transformamos ideas
-          <br />
-          que generan resultados
-        </h1>
+      <div className="relative z-10 flex flex-col items-center px-4 pb-16 pt-24 sm:pt-55">
+        <h1 className="max-w-5xl text-center font-['Inter'] text-5xl font-extralight leading-[0.95] tracking-tight sm:text-7xl">
+        Transformamos ideas
+        <br />
+        que generan resultados
+         </h1>
         <a
           href="#plantillas"
-          className="mt-9 bg-white px-9 py-4 text-[13px] font-semibold uppercase tracking-[0.12em] text-black transition hover:bg-white/85"
+          className="mt-12 bg-white px-9 py-4 text-[13px] font-semibold uppercase tracking-[0.12em] text-black transition hover:bg-white/85"
         >
           Comenzar
         </a>
 
         {/* Carrusel de mockups con desplazamiento suave */}
-        <div className="relative mt-10 w-full" style={{ height: cardH }}>
+        <div className="relative mt-20 w-full" style={{ height: cardH }}>
           <div
             className={`absolute top-0 flex ${
               isJumping ? "transition-none" : "transition-transform duration-[900ms] [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]"
@@ -261,7 +260,7 @@ export default function Hero() {
         </div>
 
         <p className="mt-12 text-sm text-white/70">
-          Únete a millones de emprendedores que gestionan sus negocios en Squarespace.
+          Creamos experiencias digitales que marcan la diferencia.
         </p>
       </div>
     </section>
