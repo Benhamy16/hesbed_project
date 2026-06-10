@@ -167,19 +167,22 @@ export default function Hero() {
 
   return (
     <section className="relative min-h-screen overflow-hidden bg-black pt-20 text-white">
-      {/* Video de fondo difuminado */}
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        poster="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=1600&q=60"
-        className="absolute inset-0 h-full w-full scale-110 object-cover blur-xl brightness-[0.35]"
-        src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/80" />
+      {/* Fondo difuminado: la imagen de la tarjeta activa, con crossfade.
+          Así el fondo se aclara u oscurece según el slide actual. */}
+      {CARDS.map((card, i) => (
+        <img
+          key={card.brand}
+          src={card.images[0]}
+          alt=""
+          aria-hidden
+          className={`absolute inset-0 h-full w-full scale-110 object-cover blur-2xl brightness-[0.55] transition-opacity duration-1000 ${
+            i === realIndex ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      ))}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/10 to-black/60" />
 
-      <div className="relative z-10 flex flex-col items-center px-4 pb-16 pt-10 sm:pt-14">
+      <div className="relative z-10 flex flex-col items-center px-4 pb-16 pt-24 sm:pt-32">
         <h1 className="max-w-4xl text-center text-4xl font-light leading-tight tracking-tight sm:text-6xl">
           Transformamos ideas
           <br />
