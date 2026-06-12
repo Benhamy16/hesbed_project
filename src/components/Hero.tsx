@@ -14,13 +14,13 @@ type SiteCard = {
 // Mockups de sitios web reales que rotan en el carrusel, como en la página original
 const CARDS: SiteCard[] = [
   {
-    brand: "STAY BLADES",
-    navLeft: ["Sear", "Services", "Gallery"],
-    navRight: "Book now",
+    brand: "",
+    navLeft: [""],
+    navRight: "",
     images: [
-      "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=80",
+      "/Imagenes/porta_1.png",
     ],
-    overlay: "Stay Blades",
+    overlay: "",
     overlayClass: "font-serif italic text-5xl sm:text-6xl",
     headerClass: "bg-[#16140f] text-[#e8e3d8]",
   },
@@ -46,15 +46,15 @@ const CARDS: SiteCard[] = [
     headerClass: "bg-[#3a1f1f] text-[#e9d8a6]",
   },
   {
-    brand: "CASA VERDE",
-    navLeft: ["Tienda", "Cuidados", "Blog"],
-    navRight: "Carrito (0)",
+    brand: "",
+    navLeft: [""],
+    navRight: "",
     images: [
-      "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1200&q=80",
+      "/Imagenes/porta_2.png",
     ],
-    overlay: "Casa Verde",
+    overlay: "",
     overlayClass: "font-light text-5xl sm:text-6xl tracking-wide",
-    headerClass: "bg-[#1d2b1f] text-[#e4ecdf]",
+    headerClass: "",
   },
   {
     brand: "NOTA & CO",
@@ -165,12 +165,12 @@ export default function Hero() {
   const next = () => setCurrent((c) => c + 1);
 
   return (
-    <section className="relative min-h-screen overflow-hidden bg-black pt-20 text-white">
+    <section id="inicio" className="relative min-h-screen overflow-hidden bg-black pt-20 text-white">
       {/* Fondo difuminado: la imagen de la tarjeta activa, con crossfade.
           Así el fondo se aclara u oscurece según el slide actual. */}
       {CARDS.map((card, i) => (
         <img
-          key={card.brand}
+          key={i}
           src={card.images[0]}
           alt=""
           aria-hidden
@@ -182,18 +182,15 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/10 to-black/60" />
 
       <div className="relative z-10 flex flex-col items-center px-4 pb-16 pt-24 sm:pt-55">
-        <h1 className="max-w-5xl text-center font-['Inter'] text-5xl font-extralight leading-[0.95] tracking-tight sm:text-7xl">
+        <h1 className="max-w-5xl text-center font-serif italic text-5xl sm:text-8xl  font-extralight leading-[0.95] tracking-tight sm:text-7xl">
         Transformamos ideas
         <br />
-        que generan resultados
+        en soluciones digitales
          </h1>
-        <a
-          href="#plantillas"
-          className="mt-12 bg-white px-9 py-4 text-[13px] font-semibold uppercase tracking-[0.12em] text-black transition hover:bg-white/85"
-        >
-          Comenzar
-        </a>
-
+        <p className="mt-8 max-w-2xl text-center text-lg leading-relaxed text-white/80">
+          Desarrollamos sitios web, aplicaciones y plataformas digitales para
+          empresas que buscan crecer y destacar en internet.
+        </p>
         {/* Carrusel de mockups con desplazamiento suave */}
         <div className="relative mt-20 w-full" style={{ height: cardH }}>
           <div
@@ -249,9 +246,9 @@ export default function Hero() {
         <div className="mt-8 flex gap-2">
           {CARDS.map((c, i) => (
             <button
-              key={c.brand}
+              key={i}
               onClick={() => setCurrent(N + i)}
-              aria-label={c.brand}
+              aria-label={c.brand || `Sitio ${i + 1}`}
               className={`h-1.5 rounded-full transition-all ${
                 i === realIndex ? "w-6 bg-white" : "w-1.5 bg-white/40"
               }`}

@@ -1,16 +1,11 @@
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import Stats from "./components/Stats";
-import Growth from "./components/Growth";
-import Features from "./components/Features";
-import Discount from "./components/Discount";
-import Templates from "./components/Templates";
-import DomainSearch from "./components/DomainSearch";
-import Showcase from "./components/Showcase";
-import Steps from "./components/Steps";
-import FAQ from "./components/FAQ";
-import Support from "./components/Support";
-import FinalCTA from "./components/FinalCTA";
+import About from "./components/About";
+import Services from "./components/Services";
+import WhyUs from "./components/WhyUs";
+import Process from "./components/Process";
+import Projects from "./components/Projects";
+import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
 export default function App() {
@@ -19,17 +14,12 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
-        <Stats />
-        <Growth />
-        <Features />
-        <Discount />
-        <Templates />
-        <DomainSearch />
-        <Showcase />
-        <Steps />
-        <FAQ />
-        <Support />
-        <FinalCTA />
+        <About />
+        <Services />
+        <WhyUs />
+        <Process />
+        <Projects />
+        <Contact />
       </main>
       <Footer />
     </div>
